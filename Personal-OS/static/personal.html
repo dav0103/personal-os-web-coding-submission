@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal OS</title>
+  <link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/personal.css">
+  <script src="/spaces.js" defer></script>
+  <script src="/calendar.js" defer></script>
+  <link rel="stylesheet" href="/organizer.css">
+  <script src="/organizer.js" defer></script>
+  <script src="/personal.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Главная Personal OS" data-nav-title="Главная" data-nav-description="Мой день"><img src="/app-icon.svg" alt="" width="34" height="34"><span>Personal OS</span></a>
+      <nav id="navigation" aria-label="Основная навигация"></nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" href="#settings" data-route="settings" aria-label="Настройки" data-nav-title="Настройки" data-nav-description="Тема и оформление"><span class="nav-icon" data-icon="settings" aria-hidden="true"></span><span>Настройки</span></a>
+        <div class="profile">
+          <a class="profile-button" href="#profile" aria-label="Личный кабинет" title="Личный кабинет"
+            data-route="profile" data-nav-title="Личный кабинет" data-nav-description="Профиль и настройки" data-icon="user"></a>
+        </div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="top-title"><button type="button" class="icon-button mobile-nav" data-action="nav" aria-controls="sidebar" aria-expanded="false" aria-label="Меню" data-icon="menu"></button><button type="button" class="icon-button desktop-nav" data-action="rail" aria-controls="sidebar" aria-expanded="true" aria-label="Свернуть навигацию" data-icon="menu"></button><span id="top-route" class="top-route">Главная</span></div>
+        <div class="top-actions">
+          <button type="button" class="search-button" aria-label="Поиск" data-action="search"><span data-icon="search" aria-hidden="true"></span><span>Поиск</span></button>
+          <button type="button" class="icon-button" data-action="notifications" aria-label="Уведомления" title="Уведомления" data-icon="bell"></button>
+          <button type="button" class="icon-button" data-action="theme" aria-label="Тема оформления" title="Тема оформления" data-icon="sun"></button>
+          <button type="button" class="button primary create-button" data-action="create"><span data-icon="plus" aria-hidden="true"></span>Создать</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <noscript>Чтобы открыть Personal OS, разреши JavaScript в браузере.</noscript>
+        <div id="view"></div>
+      </main>
+    </div>
+  </div>
+  <div id="nav-tooltip" class="nav-tooltip" role="tooltip" hidden><strong></strong><span></span></div>
+  <p id="feedback" class="feedback" role="status" hidden></p>
+  <dialog id="panel" class="panel" aria-labelledby="panel-title">
+    <header class="panel-header"><h2 id="panel-title" tabindex="-1"></h2><button class="icon-button" data-action="close" type="button" aria-label="Закрыть" data-icon="close"></button></header>
+    <div id="panel-content"></div>
+  </dialog>
+</body>
+</html>

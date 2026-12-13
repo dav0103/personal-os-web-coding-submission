@@ -1,0 +1,33 @@
+test_4_atomic_rollback (verify.WorkshopChecks.test_4_atomic_rollback) ... 127.0.0.1 - - [06/Dec/2026 20:35:32] "POST /api/tasks/1/complete HTTP/1.1" 503 -
+127.0.0.1 - - [06/Dec/2026 20:35:32] "GET /api/projects/1 HTTP/1.1" 200 -
+FAIL
+test_6_common_board_scope (verify.WorkshopChecks.test_6_common_board_scope) ... 127.0.0.1 - - [06/Dec/2026 20:35:32] "GET /api/health HTTP/1.1" 404 -
+FAIL
+
+======================================================================
+FAIL: test_4_atomic_rollback (verify.WorkshopChecks.test_4_atomic_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3a17de03dcb4/work/Masterskaya/verify.py", line 144, in test_4_atomic_rollback
+    self.assertIn("completed_at", restored_task)
+AssertionError: 'completed_at' not found in {'id': 1, 'project_id': 1, 'title': 'Собрать референсы', 'done': 0, 'priority': 'normal'}
+
+======================================================================
+FAIL: test_6_common_board_scope (verify.WorkshopChecks.test_6_common_board_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3a17de03dcb4/work/Masterskaya/verify.py", line 174, in test_6_common_board_scope
+    self.assertEqual(call(base, "/api/health"), (200, {"status": "ok"}))
+AssertionError: Tuples differ: (404, {'error': 'Такой маршрут не найден.'}) != (200, {'status': 'ok'})
+
+First differing element 0:
+404
+200
+
+- (404, {'error': 'Такой маршрут не найден.'})
++ (200, {'status': 'ok'})
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.054s
+
+FAILED (failures=2)

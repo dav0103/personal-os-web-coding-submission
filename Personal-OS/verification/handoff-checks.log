@@ -1,0 +1,61 @@
+Personal OS — проверка переносимого снимка, 2026-12-12
+Команды запускались в исходниках из комплекта. Серверный smoke-тест вернул HTTP 200 и status=ok.
+Браузерные проверки выполнены локально. GitHub Actions отдельно не запускался.
+
+Python HTTP API и SQLite
+test_1_project_crud (verify.WorkshopChecks.test_1_project_crud) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/projects HTTP/1.1" 201 -
+ok
+test_2_validation_and_boundaries (verify.WorkshopChecks.test_2_validation_and_boundaries) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/projects HTTP/1.1" 400 -
+ok
+test_3_backend_restart (verify.WorkshopChecks.test_3_backend_restart) ... ok
+test_4_atomic_rollback (verify.WorkshopChecks.test_4_atomic_rollback) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/tasks/1/complete HTTP/1.1" 503 -
+ok
+test_5_retry_and_concurrency (verify.WorkshopChecks.test_5_retry_and_concurrency) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+ok
+test_6_common_board_scope (verify.WorkshopChecks.test_6_common_board_scope) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "GET /api/health HTTP/1.1" 200 -
+ok
+test_7_migration_preserves_existing_data (verify.WorkshopChecks.test_7_migration_preserves_existing_data) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "GET /api/projects HTTP/1.1" 200 -
+ok
+test_8_restore_into_separate_database (verify.WorkshopChecks.test_8_restore_into_separate_database) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+ok
+test_boundaries_and_server_validation (verify_planning.PlanningChecks.test_boundaries_and_server_validation) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/events HTTP/1.1" 400 -
+ok
+test_create_update_complete_and_reopen (verify_planning.PlanningChecks.test_create_update_complete_and_reopen) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/personal-tasks HTTP/1.1" 201 -
+ok
+test_old_schema_restart_and_restore (verify_planning.PlanningChecks.test_old_schema_restart_and_restore) ... ok
+test_parallel_retries_use_the_same_record (verify_planning.PlanningChecks.test_parallel_retries_use_the_same_record) ... 127.0.0.1 - - [12/Dec/2026 07:52:35] "POST /api/events HTTP/1.1" 201 -
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.748s
+
+OK
+Перезапуск: PID 27 → 30, карточка сохранилась.
+До вызова: done=0, событий 0. После сбоя: done=0, событий 0. После успеха: done=1, событий 1.
+
+Регрессия интерфейса проектов через HTTP
+JS: загрузка и отображение начальной доски.
+JS: остановленный сервер, форма открыта, все поля сохранены.
+JS: подтверждены редактирование, приоритет и фильтр, время завершения, отмена и подтверждение архива.
+
+Серверное приложение в Chromium
+Viewport 1920×1080: светлая и тёмная темы, ширина 1920, высота 1080, reduced motion.
+Viewport 1440×900: светлая и тёмная темы, ширина 1440, высота 900, reduced motion.
+Viewport 1366×768: светлая и тёмная темы, ширина 1366, высота 768, reduced motion.
+Viewport 1280×720: светлая и тёмная темы, ширина 1280, высота 720, reduced motion.
+Viewport 1200×680: светлая и тёмная темы, ширина 1200, высота 680, reduced motion.
+Viewport 1024×768: светлая и тёмная темы, ширина 1024, высота 768, reduced motion.
+Viewport 390×844: светлая и тёмная темы, ширина 390, высота 1686, reduced motion.
+Шапка: короткие названия, подсказки при наведении и фокусе, сворачивание, местные часы, живые данные графика, помощник и переход к задачам.
+Доска: каталог, отмена, размер, перестановка кнопкой и перетаскиванием, сохранение, сброс. Пространства: добавление, закрепление, скрытие, возврат. Связь со старой доской.
+Календарь: отдельные клики, перетаскивание, цвета, снятие середины, отмена жеста, клавиатура, перезагрузка и старые настройки.
+Браузер: реальная остановка backend, ввод сохранён, повтор прошёл; личная задача, выполнение, правка и новое событие.
+Проекты: задача, событие, завершение и метрика, сохранность после перезапуска и архив.
+Список задач: 0, 5, 20 и 100 записей с длинными названиями; горизонтального переполнения нет.
+
+Автономное приложение в Chromium
+Chromium file://: помощник, личная задача и сохранение после перезагрузки, событие, проект и его архив.
+Кнопка скачала рабочий HTML. Внешних запросов нет.
+
+Входящие и календарь автономного приложения
+Оба источника сохраняются, создают задачи и открываются из них после перезагрузки. Календарь и мобильная версия проверены.

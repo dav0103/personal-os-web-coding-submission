@@ -1,0 +1,4 @@
+Compose YAML, loopback publishing, named volume, UID and health command: OK
+Dockerfile backend command executed locally with a temporary DB and dynamic port.
+Health command succeeded. A created card survived process recreation.
+Docker engine and Compose were unavailable; no container build or named-volume runtime was executed.

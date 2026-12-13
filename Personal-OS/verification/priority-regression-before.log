@@ -1,0 +1,23 @@
+Проверка приоритета из v03 запущена на сохранённой рабочей версии v02.
+
+test_1_project_crud (__main__.WorkshopChecks.test_1_project_crud) ... 127.0.0.1 - - [06/Dec/2026 20:04:55] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:04:55] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:04:55] "POST /api/projects/3/tasks HTTP/1.1" 201 -
+ERROR
+
+======================================================================
+ERROR: test_1_project_crud (__main__.WorkshopChecks.test_1_project_crud)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3a17de03dcb4/work/git-check-v02/verify-priority-new.py", line 95, in test_1_project_crud
+    self.assertEqual(rows(self.db, "SELECT priority FROM tasks WHERE id=?", (task["id"],)), [("high",)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3a17de03dcb4/work/git-check-v02/verify-priority-new.py", line 71, in rows
+    return [tuple(row) for row in db.execute(query, args)]
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: priority
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (errors=1)

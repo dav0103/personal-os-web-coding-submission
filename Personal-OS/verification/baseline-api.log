@@ -1,0 +1,58 @@
+test_1_project_crud (__main__.WorkshopChecks.test_1_project_crud) ... 127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects/3/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "PATCH /api/tasks/5 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "PUT /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "DELETE /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/5/complete HTTP/1.1" 409 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "PATCH /api/tasks/5 HTTP/1.1" 409 -
+ok
+test_2_validation_and_boundaries (__main__.WorkshopChecks.test_2_validation_and_boundaries) ... 127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects/999/tasks HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects/1/tasks HTTP/1.1" 400 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "PATCH /api/tasks/1 HTTP/1.1" 400 -
+ok
+test_3_backend_restart (__main__.WorkshopChecks.test_3_backend_restart) ... ok
+test_4_atomic_rollback (__main__.WorkshopChecks.test_4_atomic_rollback) ... 127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/1/complete HTTP/1.1" 503 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects/1 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/2/complete HTTP/1.1" 200 -
+ok
+test_5_retry_and_concurrency (__main__.WorkshopChecks.test_5_retry_and_concurrency) ... 127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/2/complete HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/2/complete HTTP/1.1" 200 -
+ok
+test_6_common_board_scope (__main__.WorkshopChecks.test_6_common_board_scope) ... 127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "PUT /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/admin HTTP/1.1" 404 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 403 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/health HTTP/1.1" 503 -
+ok
+test_7_migration_preserves_existing_data (__main__.WorkshopChecks.test_7_migration_preserves_existing_data) ... 127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+ok
+test_8_restore_into_separate_database (__main__.WorkshopChecks.test_8_restore_into_separate_database) ... 127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [11/Dec/2026 23:52:28] "GET /api/projects HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.404s
+
+OK
+Перезапуск: PID 29 → 32, карточка сохранилась.
+До вызова: done=0, событий 0. После сбоя: done=0, событий 0. После успеха: done=1, событий 1.

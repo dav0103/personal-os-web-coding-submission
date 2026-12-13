@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!app.py
+!static/
+!static/**
+!migrations/
+!migrations/**
+
+!mail_rules.py
+!licenses/
+!licenses/**
+!mail_import.py

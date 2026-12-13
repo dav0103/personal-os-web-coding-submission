@@ -1,0 +1,48 @@
+name: Windows classroom launch
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Launch REVIEW.cmd from an extracted ZIP and check the classroom
+        shell: pwsh
+        run: |
+          git archive --format=zip -o "$env:RUNNER_TEMP/review.zip" HEAD
+          $folder = "$env:RUNNER_TEMP/Проверка Personal OS"
+          Expand-Archive "$env:RUNNER_TEMP/review.zip" -DestinationPath $folder
+          $log = "$env:RUNNER_TEMP/review.log"
+          $app = Start-Process cmd.exe -ArgumentList '/d /c REVIEW.cmd' -WorkingDirectory $folder -RedirectStandardOutput $log -PassThru
+          try {
+            for ($i=0; $i -lt 40; $i++) {
+              Start-Sleep -Milliseconds 500
+              if ((Get-Content $log -Raw -Encoding UTF8) -match 'http://127\.0\.0\.1:\d+') {
+                $base = $Matches[0]
+                break
+              }
+            }
+            Get-Content $log -Encoding UTF8
+            if (!$base) { throw 'No server address' }
+            if ((Invoke-WebRequest $base).StatusCode -ne 200) { throw 'Missing UI' }
+            $mail = Invoke-RestMethod "$base/api/inbox"
+            if ($mail.Count -ne 3) { throw 'Expected three messages' }
+            Write-Host 'PASS REVIEW.cmd, homepage, three messages'
+          } finally {
+            if (!$app.HasExited) { taskkill /PID $app.Id /T /F }
+          }
+      - name: Run classroom tests and rollback through Windows launchers
+        shell: cmd
+        working-directory: Personal-OS
+        run: |
+          call CHECK-WINDOWS.cmd <nul
+          if errorlevel 1 exit /b 1
+          call SHOW-ROLLBACK.cmd <nul
+          if errorlevel 1 exit /b 1

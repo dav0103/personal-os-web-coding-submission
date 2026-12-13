@@ -1,0 +1,137 @@
+name: Personal OS Course Checks
+
+on:
+  push:
+    branches: [main, projects-workspace]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      check_docker:
+        description: Run the separate Docker Compose exercise
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: Personal-OS
+
+jobs:
+  api:
+    name: API and SQLite / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.12'
+          - os: windows-2022
+            python: '3.10'
+    env:
+      PYTHONUTF8: '1'
+      WORKSHOP_PYTHON: python
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run all API and SQLite cases
+        shell: bash
+        run: |
+          mkdir -p test-results
+          {
+            git rev-parse HEAD
+            python --version
+            python -m unittest -v verify verify_planning verify_inbox verify_security
+          } 2>&1 | tee test-results/api.log
+      - uses: actions/setup-node@v6
+        if: runner.os == 'Linux'
+        with:
+          node-version: '24'
+      - name: Run legacy board regression
+        if: runner.os == 'Linux'
+        shell: bash
+        run: node verification/verify-interface.cjs 2>&1 | tee test-results/legacy-interface.log
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: api-${{ runner.os }}
+          path: Personal-OS/test-results/*.log
+          retention-days: 30
+
+  browser:
+    name: Chromium / end-to-end
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install -r verification/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run browser scenarios on a temporary database
+        shell: bash
+        run: |
+          mkdir -p test-results
+          {
+            git rev-parse HEAD
+            python verification/verify_browser.py --evidence test-results/screenshots &&
+            python offline/verify.py &&
+            python offline/verify_inbox.py --server &&
+            python verify_gmail.py &&
+            python verify_quick.py
+          } 2>&1 | tee test-results/browser.log
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: chromium-evidence
+          path: Personal-OS/test-results/
+          retention-days: 30
+
+  docker:
+    name: Docker Compose / persistence
+    if: github.event_name == 'workflow_dispatch' && inputs.check_docker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: personal-os-ci
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build, check health and verify volume after restart
+        shell: bash
+        run: |
+          mkdir -p test-results
+          {
+            docker compose config --quiet &&
+            docker compose up -d --build --wait --wait-timeout 90 &&
+            curl -fsS http://127.0.0.1:8765/api/health &&
+            curl -fsS -H 'Content-Type: application/json' \
+              -d '{"title":"Course CI volume check"}' http://127.0.0.1:8765/api/projects &&
+            docker compose down &&
+            docker compose up -d --wait --wait-timeout 90 &&
+            curl -fsS http://127.0.0.1:8765/api/projects |
+              python3 -c 'import json, sys; sys.exit(0 if any(p["title"] == "Course CI volume check" for p in json.load(sys.stdin)) else 1)'
+          } 2>&1 | tee test-results/docker.log
+      - name: Capture logs and clean the disposable CI volume
+        if: ${{ always() }}
+        run: |
+          mkdir -p test-results
+          docker compose logs --no-color > test-results/container.log 2>&1 || true
+          docker compose down -v
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: docker-evidence
+          path: Personal-OS/test-results/*.log
+          retention-days: 30

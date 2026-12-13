@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal OS</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <strong><i>✳</i> Personal OS</strong>
+    <nav>
+      <button id="today">Сегодня</button><button id="all">Все дела</button
+      ><button id="projects">Проекты</button>
+    </nav>
+    <button class="primary" id="add">＋ Добавить</button>
+  </header>
+  <main>
+    <section id="hero">
+      <h1></h1>
+      <div id="subtitle"></div>
+    </section>
+    <div id="week"></div>
+    <div id="content"></div>
+  </main>
+  <dialog>
+    <form>
+      <h2></h2>
+      <select name="kind">
+        <option>Задача</option>
+        <option>Событие</option>
+        <option>Проект</option>
+      </select>
+      <label
+        >Название<input
+          name="title"
+          maxlength="100"
+          required
+          pattern=".*\S.*"
+          autofocus
+      /></label>
+      <fieldset>
+        <label>Дата<input type="date" name="date" required /></label>
+        <label>Время<input type="time" name="time" /></label>
+        <label>Проект<select name="project"></select></label>
+      </fieldset>
+      <footer>
+        <button type="button" id="remove">Удалить</button
+        ><button type="button" id="cancel">Отмена</button
+        ><button class="primary">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</html>

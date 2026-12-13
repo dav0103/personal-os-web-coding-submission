@@ -1,0 +1,136 @@
+*, *::before, *::after { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 Golos,system-ui,sans-serif }
+button, input, select, textarea { font:inherit; color:inherit }
+a { color:inherit }
+button, input, select, textarea { border:1px solid var(--line); border-radius:9px; background:var(--surface) }
+input, select, textarea { min-width:0; max-width:100%; padding:7px 9px }
+button { min-height:34px; padding:5px 11px; background:var(--primary); color:var(--on-primary); border-color:transparent; font-weight:620; cursor:pointer }
+button:disabled { opacity:.55; cursor:default }
+button.secondary, nav button { color:var(--ink); background:transparent; border-color:var(--line) }
+button.secondary:hover, nav button:hover { background:var(--tint) }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline:2px solid var(--focus); outline-offset:2px }
+nav button[aria-pressed=true], button[aria-pressed=true], nav button[aria-current=page] { background:var(--tint); color:var(--primary); border-color:var(--line) }
+h1, h2, h3, p { margin:0; overflow-wrap:anywhere }
+h1 { font-size:clamp(23px,3vw,31px); line-height:1.2; letter-spacing:-.03em }
+h2 { font-size:17px }
+h3 { font-size:15px }
+.muted, small { color:var(--muted) }
+.error, button.danger { color:var(--error) }
+.site-header { border-bottom:1px solid var(--line); background:var(--nav) }
+.top-inner, .project-main { width:min(100%,1270px); margin-inline:auto; padding-inline:clamp(13px,3vw,28px) }
+.top-inner { min-height:58px; display:flex; align-items:center; gap:12px clamp(12px,4vw,36px); flex-wrap:wrap; padding-block:8px }
+.personal-home-link { display:flex; gap:8px; align-items:center; white-space:nowrap; text-decoration:none; font-weight:730 }
+.tabs, #filters, .actions, .project-tools, .view-toggle, .task-toolbar { display:flex; gap:6px; align-items:center; flex-wrap:wrap }
+.tabs button { border-color:transparent }
+.project-main { padding-block:18px 22px }
+.intro { display:flex; justify-content:space-between; align-items:center; gap:10px }
+#board-status, #detail-status, #form-status { font-size:12px; margin-block:8px }
+#board-status:empty, #detail-status:empty, #form-status:empty { margin:0 }
+.project-toolbar { display:grid; gap:8px; margin-block:12px }
+#filters button { min-height:30px }
+.project-tools { min-width:0 }
+.project-tools input { flex:1; min-width:min(100%,160px); max-width:300px }
+.project-tools select { max-width:100% }
+.project-tools .view-toggle { margin-inline-start:auto }
+.project-name { color:var(--ink); max-width:100%; min-width:0; text-align:left; overflow-wrap:anywhere; background:transparent !important; border:0 !important; padding:0; line-height:1.3; min-height:23px }
+.project-name:hover { text-decoration:underline }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,246px),1fr)); gap:8px }
+.card { display:grid; gap:6px; min-width:0; align-content:start; min-height:91px; border:1px solid var(--line); border-radius:12px; padding:9px 11px; background:var(--surface) }
+.card-title { display:flex; align-items:start; justify-content:space-between; gap:5px }
+.card-title h2 { min-width:0; font-size:14px }
+.card-title h2 button { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+.tag { display:inline-block; max-width:100%; border-radius:8px; padding:2px 6px; line-height:1.35; font-size:11px; background:var(--tint); color:var(--ink); white-space:nowrap }
+.tag.active { background:var(--mint) }
+.tag.done { background:var(--calendar-selection); color:var(--calendar-ink) }
+.tag.archived { background:var(--nav); color:var(--muted) }
+.project-table { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; text-align:left; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface) }
+.project-table th { color:var(--muted); font-size:12px; background:var(--nav) }
+.project-table th, .project-table td { padding:5px 10px; height:33px }
+.project-table tr+tr td, .project-table tbody td { border-top:1px solid var(--line) }
+.project-table th:first-child { width:43% }
+.project-table th:last-child { width:15% }
+.project-table tr:hover td { background:var(--nav) }
+.project-table td.modified { color:var(--muted); font-size:12px; white-space:nowrap }
+.project-progress { display:flex; gap:5px; align-items:center; color:var(--muted); font-size:12px; min-width:0 }
+.project-progress span { white-space:nowrap }
+progress { min-width:0; display:block; height:6px; border:0; border-radius:10px; accent-color:var(--primary); color:var(--primary); background:var(--tint); appearance:none }
+progress::-webkit-progress-bar { background:var(--tint); border-radius:10px }
+progress::-webkit-progress-value { background:currentColor; border-radius:10px }
+progress::-moz-progress-bar { background:currentColor; border-radius:10px }
+.project-progress progress { width:100%; max-width:112px }
+.pages { display:flex; justify-content:flex-end; align-items:center; gap:8px; font-size:12px; color:var(--muted) }
+.pages:not(:empty) { margin-top:7px }
+.pages button { min-height:27px }
+.empty-list { padding:10px; color:var(--muted) }
+dialog { background:var(--surface); color:var(--ink); border:1px solid var(--line); max-width:calc(100% - 24px); width:445px; border-radius:15px; padding:16px }
+dialog::backdrop { background:#211b4f56 }
+dialog label { display:grid; gap:3px; margin:9px 0 }
+dialog textarea { resize:vertical }
+dialog .actions { justify-content:flex-end }
+.project-drawer { position:fixed; inset:0 0 0 auto; margin:0; width:min(570px,100%); max-width:100%; height:100dvh; max-height:100dvh; padding:0; border-radius:18px 0 0 18px; box-shadow:var(--drawer-shadow) }
+#detail-content { height:100%; display:flex; flex-direction:column; min-height:0 }
+.detail-header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line); background:var(--nav) }
+.detail-header h2 { font-size:20px }
+.detail-body { flex:1; min-height:0; overflow:auto; padding:11px 12px; display:grid; align-content:start; gap:7px }
+.detail-body > .tag { justify-self:start }
+.detail-actions { justify-content:flex-start !important }
+.task-entry { display:flex; gap:5px; flex-wrap:wrap }
+.task-entry input, .task-toolbar input { flex:1; min-width:120px }
+.task-toolbar { margin-top:2px }
+.task-toolbar select, .task-entry select, .task-controls select { font-size:12px }
+.tasks, .trash-list, .dash-queue { list-style:none; margin:0; padding:0 }
+.tasks li, .trash-list li { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:4px 0; border-bottom:1px solid var(--line) }
+.task-name { min-width:0; overflow-wrap:anywhere; font-size:13px }
+.task-controls { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:4px }
+.task-controls button, .task-controls select { min-height:27px; padding:3px 6px; font-size:11px }
+.completed-time { font-size:11px; color:var(--muted); white-space:nowrap }
+#trash > p { margin:9px 0 }
+.trash-list { background:var(--surface); border-radius:12px; border:1px solid var(--line); padding:2px 10px }
+.trash-list li { min-height:44px }
+.trash-list li:last-child { border-bottom:0 }
+.trash-list li > div { flex:1; min-width:0; overflow-wrap:anywhere }
+.trash-list li > div small { display:block }
+.trash-list li > small { text-align:right }
+.dash-metrics, .dash-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px }
+.dash-metrics { margin-block:10px }
+.metric { display:flex; flex-direction:column; align-items:flex-start; gap:1px; min-height:64px; padding:8px 11px; border:1px solid var(--line); color:var(--ink); text-align:left; background:var(--tint) }
+.metric:hover { border-color:var(--focus) }
+.metric.moss { background:var(--mint) }
+.metric.pearl { background:color-mix(in srgb,var(--lemon) 22%,var(--surface)) }
+.metric-label { font-size:12px }
+.metric-value { font-size:23px; line-height:1.1 }
+.dash-pane { min-width:0; border:1px solid var(--line); border-radius:13px; padding:9px 11px; background:var(--surface) }
+.dash-pane h2 { font-size:15px; margin-bottom:5px }
+.dash-bars { display:grid; gap:1px }
+.stage-card { display:grid; gap:4px; padding:3px 2px; min-height:33px; width:100%; text-align:left; color:var(--ink); background:transparent }
+.stage-card:hover { background:var(--nav) }
+.stage-label { display:flex; justify-content:space-between; font-size:12px }
+.stage-card.planned progress { color:var(--lake,var(--lavender)) }
+.stage-card.done progress { color:var(--primary) }
+.stage-card.active progress { color:var(--blueberry) }
+.dash-queue li+li { border-top:1px solid var(--line) }
+.queue-link { display:grid; gap:0; min-height:30px; width:100%; padding:2px 0; background:transparent; color:var(--ink); text-align:left }
+.queue-link:hover strong { text-decoration:underline }
+.queue-link strong, .queue-link small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px }
+.queue-link small { font-size:11px }
+.compact-all { margin-top:3px; padding-inline:6px; min-height:24px; font-size:11px }
+.week-chart { display:grid; gap:7px; padding-top:5px }
+.week-cell { display:grid; grid-template-columns:auto minmax(0,1fr) 100px; gap:5px; align-items:center; font-size:11px }
+.week-cell strong { min-width:17px }
+.week-label { color:var(--muted); text-align:right }
+@media (max-width:780px) {
+  .dash-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .project-tools .view-toggle { margin-inline-start:0 }
+}
+@media (max-width:520px) {
+  .dash-grid { grid-template-columns:minmax(0,1fr) }
+  .metric-label { font-size:11px }
+  .project-tools input { max-width:none }
+  .project-tools select { flex:1 }
+  .project-table th:last-child, .project-table td.modified { display:none }
+  .project-table th:first-child { width:47% }
+  .project-table td, .project-table th { padding-inline:5px }
+  .project-table .project-progress progress { display:none }
+  .task-toolbar select { flex:1 }
+}

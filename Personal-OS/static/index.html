@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мои проекты — Personal OS</title>
+<link rel="icon" href="/app-icon.svg">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/dashboard.js" defer></script>
+<script src="/board.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="top-inner">
+    <a class="personal-home-link" href="/" aria-label="На главную Personal OS"><img src="/app-icon.svg" alt="" width="34" height="34"><span>Personal OS</span></a>
+    <nav class="tabs" aria-label="Разделы проектов">
+      <button type="button" id="tab-overview" aria-current="page">Сводка</button>
+      <button type="button" id="tab-board">Список проектов</button>
+      <button type="button" id="tab-trash">Удалённые</button>
+    </nav>
+  </div>
+</header>
+<main class="project-main">
+  <header class="intro">
+    <div><h1 id="page-title">Мои проекты</h1><p id="page-subtitle" hidden></p></div>
+    <button id="add" type="button">Новый проект</button>
+  </header>
+  <p id="board-status" role="status"></p>
+  <button type="button" id="retry" class="secondary" hidden>Повторить загрузку</button>
+  <section id="dashboard" aria-label="Сводка по проектам"></section>
+  <div id="board" hidden>
+    <div class="project-toolbar">
+      <nav aria-label="Фильтр проектов" id="filters">
+        <button type="button" data-filter="all" aria-pressed="true">Все проекты</button>
+        <button type="button" data-filter="planned" aria-pressed="false">Планирую</button>
+        <button type="button" data-filter="active" aria-pressed="false">В работе</button>
+        <button type="button" data-filter="done" aria-pressed="false">Готово</button>
+        <button type="button" data-filter="archived" aria-pressed="false">Архив</button>
+      </nav>
+      <div class="project-tools">
+        <input id="project-search" type="search" aria-label="Найти проект" placeholder="Найти проект">
+        <select id="project-sort" aria-label="Сортировка проектов">
+          <option value="recent">Недавно изменённые</option>
+          <option value="name">По названию</option>
+          <option value="status">По статусу</option>
+          <option value="progress">По выполнению</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="Вид проектов">
+          <button type="button" id="view-table" class="secondary" aria-pressed="true">Таблица</button>
+          <button type="button" id="view-cards" class="secondary" aria-pressed="false">Карточки</button>
+        </div>
+      </div>
+    </div>
+    <section id="projects" aria-label="Проекты"></section>
+    <div id="project-pages" class="pages" aria-label="Страницы проектов"></div>
+  </div>
+  <section id="trash" aria-label="Удалённые записи" hidden>
+    <p class="muted">Проекты и задачи можно восстановить в течение 30 дней.</p>
+    <div id="trash-items"></div>
+    <div id="trash-pages" class="pages" aria-label="Страницы удалённых записей"></div>
+  </section>
+</main>
+<dialog id="project-detail" class="project-drawer" aria-labelledby="detail-heading">
+  <div id="detail-content"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="form-heading">
+  <form id="project-form">
+    <h2 id="form-heading">Новый проект</h2>
+    <label>Название<input name="title" required maxlength="80"></label>
+    <label>Описание<textarea name="description" maxlength="600" rows="3"></textarea></label>
+    <label>Статус<select name="status"><option value="planned">Планирую</option><option value="active">В работе</option><option value="done">Готово</option></select></label>
+    <p id="form-status" role="status"></p>
+    <div class="actions"><button type="button" id="cancel" class="secondary">Закрыть</button><button type="submit">Сохранить</button></div>
+  </form>
+</dialog>
+</body>
+</html>

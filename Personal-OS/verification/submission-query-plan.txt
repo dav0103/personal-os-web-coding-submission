@@ -1,0 +1,2 @@
+SEARCH tasks USING INDEX tasks_by_project (project_id=?)
+SEARCH completions USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN

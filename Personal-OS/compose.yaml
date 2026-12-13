@@ -1,0 +1,17 @@
+services:
+  workshop:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - workshop_data:/app/data
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  workshop_data:

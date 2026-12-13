@@ -1,0 +1,117 @@
+python -m unittest -v verify verify_planning verify_inbox verify_security
+test_1_project_crud (verify.WorkshopChecks.test_1_project_crud) ... 127.0.0.1 - - [12/Dec/2026 09:43:48] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] PATCH 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] PUT 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] DELETE 409 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] PUT 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] DELETE 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 409 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] PATCH 409 -
+ok
+test_2_validation_and_boundaries (verify.WorkshopChecks.test_2_validation_and_boundaries) ... 127.0.0.1 - - [12/Dec/2026 09:43:48] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 404 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] PATCH 400 -
+ok
+test_3_backend_restart (verify.WorkshopChecks.test_3_backend_restart) ... ok
+test_4_atomic_rollback (verify.WorkshopChecks.test_4_atomic_rollback) ... 127.0.0.1 - - [12/Dec/2026 09:43:48] POST 503 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 200 -
+ok
+test_5_retry_and_concurrency (verify.WorkshopChecks.test_5_retry_and_concurrency) ... 127.0.0.1 - - [12/Dec/2026 09:43:48] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:48] POST 200 -
+ok
+test_6_common_board_scope (verify.WorkshopChecks.test_6_common_board_scope) ... 127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] PUT 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 404 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 403 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 403 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 503 -
+ok
+test_7_migration_preserves_existing_data (verify.WorkshopChecks.test_7_migration_preserves_existing_data) ... 127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+ok
+test_8_restore_into_separate_database (verify.WorkshopChecks.test_8_restore_into_separate_database) ... 127.0.0.1 - - [12/Dec/2026 09:43:49] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+ok
+test_project_and_task_trash_lifecycle (verify.WorkshopChecks.test_project_and_task_trash_lifecycle) ... 127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] DELETE 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] DELETE 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 404 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 404 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 404 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+ok
+test_boundaries_and_server_validation (verify_planning.PlanningChecks.test_boundaries_and_server_validation) ... 127.0.0.1 - - [12/Dec/2026 09:43:49] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 400 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 403 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+ok
+test_create_update_complete_and_reopen (verify_planning.PlanningChecks.test_create_update_complete_and_reopen) ... 127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] PATCH 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] PUT 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] PATCH 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] DELETE 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] DELETE 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 404 -
+ok
+test_old_schema_restart_and_restore (verify_planning.PlanningChecks.test_old_schema_restart_and_restore) ... ok
+test_parallel_retries_use_the_same_record (verify_planning.PlanningChecks.test_parallel_retries_use_the_same_record) ... 127.0.0.1 - - [12/Dec/2026 09:43:49] POST 201 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 200 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] POST 409 -
+127.0.0.1 - - [12/Dec/2026 09:43:49] GET 200 -
+ok
+test_upgrade_parallel_restart_and_backup (verify_inbox.InboxChecks.test_upgrade_parallel_restart_and_backup) ... ok
+test_upgrade_v6_and_concurrent_open (verify_inbox.InboxChecks.test_upgrade_v6_and_concurrent_open) ... ok
+test_validation (verify_inbox.InboxChecks.test_validation) ... ok
+test_clean_start (verify_security.PersonalSecurityChecks.test_clean_start) ... ok
+test_distinct_mail_without_message_id (verify_security.PersonalSecurityChecks.test_distinct_mail_without_message_id) ... ok
+test_gmail_reads_only_recent_messages (verify_security.PersonalSecurityChecks.test_gmail_reads_only_recent_messages) ... ok
+test_html_import_retries_and_relation (verify_security.PersonalSecurityChecks.test_html_import_retries_and_relation) ... ok
+test_local_origin_for_reads_and_writes (verify_security.PersonalSecurityChecks.test_local_origin_for_reads_and_writes) ... ok
+test_mail_size_type_and_shape (verify_security.PersonalSecurityChecks.test_mail_size_type_and_shape) ... ok
+test_out_of_range_deadline_does_not_block_opening (verify_security.PersonalSecurityChecks.test_out_of_range_deadline_does_not_block_opening) ... ok
+test_response_headers_and_private_files (verify_security.PersonalSecurityChecks.test_response_headers_and_private_files) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.799s
+
+OK
+Перезапуск: PID 35821 → 35824, карточка сохранилась.
+До вызова: done=0, событий 0. После сбоя: done=0, событий 0. После успеха: done=1, событий 1.

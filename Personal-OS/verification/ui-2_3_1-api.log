@@ -1,0 +1,71 @@
+127.0.0.1 - - [12/Dec/2026 00:42:05] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "POST /api/projects/3/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "PATCH /api/tasks/5 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "GET /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "PUT /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "DELETE /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "POST /api/tasks/5/complete HTTP/1.1" 409 -
+127.0.0.1 - - [12/Dec/2026 00:42:05] "PATCH /api/tasks/5 HTTP/1.1" 409 -
+.127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects/999/tasks HTTP/1.1" 404 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects/1/tasks HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "PATCH /api/tasks/1 HTTP/1.1" 400 -
+..127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/1/complete HTTP/1.1" 503 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/projects/1 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/2/complete HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/2/complete HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/2/complete HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "PUT /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/admin HTTP/1.1" 404 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 403 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/health HTTP/1.1" 503 -
+.127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/projects HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/projects HTTP/1.1" 200 -
+.127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 403 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/events HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 201 -
+.127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/personal-tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "PATCH /api/personal-tasks/71b134bd-b5f6-493f-9e3c-db2cb179d3cf HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "PUT /api/personal-tasks/71b134bd-b5f6-493f-9e3c-db2cb179d3cf HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "PATCH /api/personal-tasks/71b134bd-b5f6-493f-9e3c-db2cb179d3cf HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/personal-tasks/71b134bd-b5f6-493f-9e3c-db2cb179d3cf HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "DELETE /api/personal-tasks/71b134bd-b5f6-493f-9e3c-db2cb179d3cf HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "DELETE /api/personal-tasks/71b134bd-b5f6-493f-9e3c-db2cb179d3cf HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/personal-tasks/71b134bd-b5f6-493f-9e3c-db2cb179d3cf HTTP/1.1" 404 -
+..127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "POST /api/events HTTP/1.1" 409 -
+127.0.0.1 - - [12/Dec/2026 00:42:06] "GET /api/events HTTP/1.1" 200 -
+.
+----------------------------------------------------------------------
+Ran 12 tests in 0.731s
+
+OK
+Перезапуск: PID 27 → 30, карточка сохранилась.
+До вызова: done=0, событий 0. После сбоя: done=0, событий 0. После успеха: done=1, событий 1.

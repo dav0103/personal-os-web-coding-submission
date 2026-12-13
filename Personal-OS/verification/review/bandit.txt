@@ -1,0 +1,12 @@
+Bandit
+./app.py:122 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:138 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:176 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:209 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:321 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:331 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:335 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:375 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:378 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:381 B608 MEDIUM MEDIUM Possible SQL injection vector through string-based query construction.
+./app.py:613 B104 MEDIUM MEDIUM Possible binding to all interfaces.

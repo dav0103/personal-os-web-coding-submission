@@ -1,0 +1,23 @@
+test_4_atomic_rollback (verify.WorkshopChecks.test_4_atomic_rollback) ... 127.0.0.1 - - [06/Dec/2026 20:36:20] "POST /api/tasks/1/complete HTTP/1.1" 503 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET /api/projects/1 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "POST /api/tasks/1/complete HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "POST /api/tasks/2/complete HTTP/1.1" 200 -
+ok
+test_6_common_board_scope (verify.WorkshopChecks.test_6_common_board_scope) ... 127.0.0.1 - - [06/Dec/2026 20:36:20] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "PUT /api/projects/3 HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET /api/admin HTTP/1.1" 404 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "POST /api/projects HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET / HTTP/1.1" 403 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [06/Dec/2026 20:36:20] "GET /api/health HTTP/1.1" 503 -
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.104s
+
+OK
+До вызова: done=0, событий 0. После сбоя: done=0, событий 0. После успеха: done=1, событий 1.

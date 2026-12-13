@@ -1,0 +1,22 @@
+127.0.0.1 - - [09/Dec/2026 17:50:10] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:10] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:10] "GET /dashboard.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:10] "GET /board.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "POST /api/projects HTTP/1.1" 201 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "POST /api/projects/11/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "POST /api/tasks/8/complete HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects/11 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "PUT /api/projects/11 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /dashboard.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /board.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "DELETE /api/projects/11 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 17:50:11] "GET /api/projects HTTP/1.1" 200 -
+PASS: desktop/mobile; dashboard 3 active, 5 completed in 28d; stage links and focus; adding, completing and archiving; counter +1 and persisted across actual restart; timestamps intact.

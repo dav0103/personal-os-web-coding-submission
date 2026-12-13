@@ -1,0 +1,9 @@
+python verify_gmail.py
+{'id': '4bb2a35a-89d2-5a75-af34-2c20bc6e935e', 'imported': True}
+{'id': 'e97a5008-0d53-5eff-85cd-a9a449fbd75f', 'imported': True}
+{'id': '7e751eb5-5ee0-5e69-99f7-5ba7272c7fbb', 'imported': True}
+{'id': '4bb2a35a-89d2-5a75-af34-2c20bc6e935e', 'imported': False}
+{'id': 'e97a5008-0d53-5eff-85cd-a9a449fbd75f', 'imported': False}
+{'id': '7e751eb5-5ee0-5e69-99f7-5ba7272c7fbb', 'imported': False}
+[('Проверить ссылки в презентации', '2026-12-12', 'high'), ('Подготовить краткий отчёт по заявкам', '2026-12-13', 'normal'), ('Подтвердить время встречи', '2026-12-14', 'normal')]
+OK
